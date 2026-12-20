@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>発想回路ドリル v2.3</title>
+<!doctype html><html lang=ja><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>発想回路ドリル v2.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172e30;font:16px/1.75 system-ui,"Hiragino Sans",sans-serif}header,main{width:min(880px,94%);margin:auto}header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:19px 3px;font-weight:800}header i{font-style:normal;font-size:24px;color:#04705b}main{padding-bottom:70px}section,details{background:white;border:1px solid #dde3dc;border-radius:18px;padding:clamp(16px,4vw,32px);margin-bottom:16px}details{padding:16px}summary{cursor:pointer;font-weight:bold}h1,h2,h3,p{margin:0 0 13px}h1{font-size:clamp(26px,5vw,43px);letter-spacing:-.04em}h2{font-size:22px}h3{font-size:17px}small,.small{font-size:14px;color:#526665}button,select,input,textarea{font:inherit;border-radius:11px;border:1px solid #b5c6c1;padding:10px 14px;color:inherit;background:#fff;max-width:100%}button{cursor:pointer;font-weight:650}button:hover{border-color:#008061}button:focus-visible,textarea:focus{outline:3px solid #e5aa42}button.primary{background:#075f50;color:white;border-color:transparent}button:disabled{opacity:.4}textarea{display:block;width:100%;resize:vertical;line-height:1.5;margin:6px 0 14px}label{display:block;font-weight:600;margin-top:10px}label textarea{font-weight:400}.hero{background:#123e39;color:#fff;position:relative;overflow:hidden;padding:clamp(22px,5vw,44px)}.hero p{color:#cbe7de}.hero button{background:#e2fa88;color:#173b33;border:none;padding:13px 24px}.hero h1{line-height:1.38}.hero svg{position:absolute;right:4%;top:8%;width:27%;pointer-events:none}.hero div{position:relative;width:72%}.tag{font-size:13px;font-weight:700;letter-spacing:.06em;color:#076653;background:#e5f4ea;padding:4px 10px;border-radius:8px;display:inline-block;margin-bottom:12px}.clock{font:700 24px monospace}.bar{height:7px;border-radius:10px;background:#e9ece8;margin:10px 0 20px;overflow:hidden}.bar div{height:100%;background:#098574}.row{padding:12px 0;border-bottom:1px solid #e3eae4;overflow-wrap:anywhere}.warn{color:#a43915}.note{background:#fff5d7;padding:12px;border-radius:8px;margin:10px 0}.sticky{position:sticky;top:0;background:#f4f5ef;padding:9px 4px;z-index:2}.sticky .bar{margin:6px 0}.score{font-size:36px;font-weight:800;color:#006853}svg{display:block;width:100%}a{color:#096b5d}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#msg{color:#a43915;font-weight:600}button.link{border:0;background:transparent;padding:5px;font-size:14px} @media(max-width:560px){.hero div{width:100%}.hero svg{width:19%;top:6%}.hero h1{max-width:82%;font-size:25px}section{border-radius:14px}.line{gap:6px}button{padding:10px}header{font-size:15px}}
 textarea,pre,summary,.row,section{overflow-wrap:anywhere}textarea{min-width:0}summary{cursor:pointer}button,select{min-height:44px}.hero button{max-width:100%}.bar{margin-bottom:8px}#check{margin-top:10px}#alert{position:relative;z-index:3}#root>details>summary .bar{pointer-events:none}.sets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:15px}.sets button{padding:5px;font-size:18px}.sets [aria-pressed=true]{border:2px solid #086552;background:#def1de;color:#173c34}.sets small{font-size:12px}@media(max-width:590px){.sets{grid-template-columns:repeat(4,1fr)}} :root{--ink:#133f39;--green:#086550;--tint:#e9f6ec}
@@ -40,8 +40,37 @@ textarea::placeholder{color:#546d68;opacity:1} .field textarea{line-height:1.55}
 .skill-table th:first-child{text-align:left}.skill-table thead{background:#f2f7f3}.skill-table td.current-num{font-weight:700}
 .delta{font-weight:700}.up{color:#076653}.down{color:#a84716}.flat{color:#526665}.mixed-ai{background:#fff4df;border-radius:8px;padding:8px 12px;font-size:14px;color:#684314}
 @media(max-width:500px){.score-cards{gap:5px}.score-cards>div{padding:7px 5px}.score-cards small{font-size:11px;white-space:normal}.score-cards b{font-size:22px}.score-cards b span{font-size:10px}.skill-table{font-size:13px}.skill-table th,.skill-table td{padding:8px 2px}.radar-legend{font-size:14px}}
+
+.report-body{color:#172e30;font-size:15px;line-height:1.6}
+.report-body h1,.report-body h2,.report-body h3{line-height:1.35;margin:12px 0}
+.report-body p{margin:6px 0 12px}
+.report-body .report-block{border:1px solid #dce5df;background:#fff;border-radius:12px;padding:14px;margin:12px 0}
+.report-body .report-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.report-body .report-summary>div{padding:8px;background:#eff6f1;border-radius:8px;min-width:0}
+.report-body .report-summary b{font-size:22px;display:block;color:#076653;overflow-wrap:anywhere}
+.report-body .report-history{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.report-body .report-history th,.report-body .report-history td{font-size:13px;text-align:left;vertical-align:top;padding:8px 5px;border-bottom:1px solid #dce5df;overflow-wrap:anywhere}
+.report-body .report-history th{background:#eef5f0}
+.report-body .report-history td.num{font-weight:750;white-space:nowrap}
+.report-body .report-history td.report-breakdown{padding:4px 5px 10px;color:#385753}
+.report-body .report-q{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;font-size:12px}
+.report-body .report-q span{background:#f1f5f2;padding:3px;text-align:center;border-radius:4px}
+.report-body .report-pass{font-weight:bold;color:#076653}
+.report-body .radar-svg{width:100%;max-width:560px;display:block;margin:auto;height:auto}
+.report-body .radar-legend{display:flex;justify-content:center;gap:12px;font-size:14px}
+.report-body .current-num{color:#007362}.report-body .avg-num{color:#a84716}
+.report-body .skill-table{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto;font-variant-numeric:tabular-nums}
+.report-body .skill-table th,.report-body .skill-table td{padding:6px 3px;text-align:right;border-bottom:1px solid #dce5df;white-space:nowrap}
+.report-body .skill-table th:first-child{text-align:left}.report-body .growth-note{margin:6px 0;padding:8px;background:#eef6f1}
+.report-body .small,.report-body .chart-note{font-size:12px;color:#425e58}
+.report-body .up{color:#076653}.report-body .down{color:#a84716}
+.report-body .report-trend{display:block;width:100%;height:auto;max-width:640px;margin:auto}
+@media(max-width:500px){.report-body .report-block{padding:8px}.report-body .report-summary b{font-size:18px}.report-body .report-summary{gap:4px;font-size:12px}.report-body .report-history th,.report-body .report-history td{font-size:11px;padding:5px 2px}.report-body .report-q{font-size:11px}.report-body .skill-table{font-size:11px}}
+@media print{.report-body{font-size:11pt;color:#172e30}.report-body .report-block{border:0;padding:0;margin:8px 0}.report-body .report-summary{break-inside:avoid}.report-body .report-history thead{display:table-header-group}.report-body .report-history tbody{break-inside:avoid}.report-body svg{max-height:250px}.report-body .radar-card{border:0;box-shadow:none;padding:0}.report-body .report-block h2{break-after:avoid}.report-body .report-history th,.report-body .report-history td{font-size:9pt}.report-body .report-q{font-size:9pt}}
+
+#reportMsg{overflow-wrap:anywhere}.report-controls{margin-bottom:14px}
 </style></head><body>
-<header><span><i>✳</i> 発想回路ドリル <small>v2.3</small></span><span id=nav></span></header><main><div id=alert aria-live=polite></div><div id=root></div></main>
+<header><span><i>✳</i> 発想回路ドリル <small>v2.4</small></span><span id=nav></span></header><main><div id=alert aria-live=polite></div><div id=root></div></main>
 <script>
 
 'use strict';
@@ -213,9 +242,9 @@ let missing=names.map((_,i)=>out[i]?0:i+1).filter(Boolean);if(missing.length)thr
 
 const drills=['用途を封じ、使用直前・最中・直後の変化を１つずつ探す','両方に使える動詞を３つ書き、特に条件が限定されるものを残す','４本の矢印にそれぞれ関係を表す動詞を書く','固有名詞を消し、誰が何を得る仕組みか言い直す','両方の特徴を一つずつ除き、価値が消えるか試す','欠点が強いほど助かる人を探す','誰が払うか、選ぶか、動くかを入れ替える','各矢印に別の説明を１つ考える','驚きと使いやすさを別々に比較する','禁止条件を一つずつ確認し、使える資源を探す']
 const skills=['多面観察','共通項発見','連想展開','抽象化','結合','弱点の活用','前提の逆転','因果探索','選抜','課題解決']
-function radar(ls){
+function radar(ls,all=$('range').value==='all'){
  if(!ls.length)return ''
- let all=$('range').value==='all',recent=all?ls:ls.slice(0,3),
+ let recent=all?ls:ls.slice(0,3),
  calc=rows=>skills.map((_,i)=>rows.reduce((a,x)=>a+Math.round(x.result[i].score*10),0)/rows.length/10),
  prior=!all&&ls.length>=6?calc(ls.slice(3,6)):null,last=ls[0].result.map(v=>v.score),avg=calc(recent),
  label=all?'累積平均':'直近'+recent.length+'回平均',pt=(i,r)=>[180+Math.sin(i*Math.PI/5)*r,165-Math.cos(i*Math.PI/5)*r],poly=values=>values.map((v,i)=>pt(i,v*10.5).join(',')).join(' ')
@@ -315,7 +344,7 @@ function download(data,prefix){
  if(Date.now()-backupTime<900)return
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));backupTime=Date.now();a.download=prefix+'-'+backupTime+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return a.download
 }
-function exportData(b){let f=download(db,'kairo');if(f)b.nextElementSibling.textContent='保存先で '+f+' を確認してください。再開用です。回答を含むため共有しないでください。'}
+function exportData(b){let f=download(db,'kairo');if(f)b.nextElementSibling.textContent='保存先で '+f+' を確認してください。再開用です。提出には「提出レポート」を使ってください。'}
 function pendingList(arr){return arr.map(x=>'<div class=row>'+title(x)+'<br>'+btn('セット'+set(x.s)+'の採点を再開　'+x.id.slice(-4),"resume('"+x.id+"')")+'</div>').join('')}
 function home(){
  if(locked)return
@@ -324,7 +353,7 @@ function home(){
  show('<section class=hero>'+heroArt+'<div><span class=tag>全34セット　・　１回10問</span><h1>'+(q.length?'採点を再開':'発想回路ドリル')+'</h1>'+
  (q.length?'<p>'+title(q[0])+'</p>'+primary('セット'+set(q[0].s)+'の採点を再開',"resume('"+q[0].id+"')"):'<p>診断の回答時間は合計'+times.reduce((a,b)=>a+b,0)/60+'分。<br>練習は時間無制限。<br>回答後に外部AIで採点します。</p>'+primary('診断・練習を選ぶ　→','prepare('+next+')'))+'</div></section>'+
  (q.length>1?'<details><summary>他の採点待ち（'+(q.length-1)+'件）</summary>'+pendingList(q.slice(1))+'</details>':'')+
- '<section><h2>ドリルの流れ</h2>① 自分の力で10問に回答　→　② AIに採点を依頼　→　③ 得点と成長を確認<p class=muted>診断は90点以上＋全問に有効回答で合格。問題の間で休憩できます。'+(temp?'一時利用中です。':'このブラウザに記録します。')+'</p><div class=actions>'+(q.length?btn('新しい診断・練習を選ぶ','prepare('+next+')'):'')+btn('記録','files()')+btn('採点基準','criteria(0)')+'</div></section>','home')
+ '<section><h2>ドリルの流れ</h2>① 自分の力で10問に回答　→　② AIに採点を依頼　→　③ 得点と成長を確認<p class=muted>診断は90点以上＋全問に有効回答で合格。問題の間で休憩できます。'+(temp?'一時利用中です。':'このブラウザに記録します。')+'</p><div class=actions>'+(q.length?btn('新しい診断・練習を選ぶ','prepare('+next+')'):'') +reportButton()+btn('記録','files()')+btn('採点基準','criteria(0)')+'</div></section>','home')
 }
 function criteria(i){let d=document.createElement('div');d.innerHTML=scoringRules();show('<section><h2>採点基準</h2>各問10点。診断は90点以上＋全問に有効回答で合格。<label>問題を選ぶ<select onchange="criteria(+this.value)">'+names.map((n,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+n+'</option>').join('')+'</select></label><p>意外性 '+weights[i]+'点・質 '+(10-weights[i])+'点</p><ol>'+rules21[i].map(v=>'<li>'+v+'</li>').join('')+'</ol><details><summary>意外性の点数と限界</summary>'+[...d.querySelectorAll('p')].map(v=>v.outerHTML).join('')+'</details></section>'+primary('受験案内に戻る','home()'),'criteria');$('nav').innerHTML=''}
 function prepare(s,practice=false){
@@ -335,7 +364,7 @@ function ended(){return r.timeout.at(-1)?'<div class=note>第'+r.i+'問は時間
 function ready(){
  if(locked)return
  let i=r.i
- show(ended()+'<section class=lesson><span class=tag>セット'+set(r.s)+'　 第'+(i+1)+'問 / 10　・　'+(r.practice?'練習・時間無制限':clock(times[i]))+'</span><h2>'+names[i]+'</h2><p class=aim><b>測る力</b>　'+guide[i][1]+'</p><p>'+task[i]+'</p>'+example(i)+(i===8?'<p>先に各欄で案を選びます。選んでいない欄は採点されません。</p>':'')+primary('お題を開いて開始','play()')+'</section>'+(temp?saveButton():'')+'<details><summary>受験を中止</summary>今回の回答がすべて消えます。<br>'+btn('今回の回答を破棄','discard()')+'</details>','test')
+ show(ended()+'<section class=lesson><span class=tag>セット'+set(r.s)+'　 第'+(i+1)+'問 / 10　・　'+(r.practice?'練習・時間無制限':clock(times[i]))+'</span><h2>'+names[i]+'</h2><p class=aim><b>測る力</b>　'+guide[i][1]+'</p><p>'+task[i]+'</p>'+example(i)+(i===8?'<p>先に各欄で案を選びます。選んでいない欄は採点されません。</p>':'')+primary('お題を開いて開始','play()')+'</section>'+(temp?saveButton():'')+reportButton()+'<details><summary>受験を中止</summary>今回の回答がすべて消えます。<br>'+btn('今回の回答を破棄','discard()')+'</details>','test')
 }
 function discard(){if(!locked&&confirm('セット'+set(r.s)+'の今回の回答をすべて削除します。元に戻せません。')){let before=db.list;db.list=before.filter(x=>x!==r);if(save())home();else db.list=before}}
 
@@ -452,7 +481,7 @@ function repair(q=''){feedback=(q?q+'の':'')+'形式が合いません。採点
 function result(){
  let w=r.result.map((v,i)=>({...v,i})).sort((a,b)=>a.score-b.score)[0],pass=r.practice||verdict(r)==="合格",link=fromGraph?'成績の比較に戻る':'成績の推移を見る'
  show('<section><span class=tag>採点結果</span><p class=small>'+title(r)+'　'+esc(r.model)+'</p><div class=score>'+r.total+' / 100</div><h2>'+verdict(r)+'</h2><p>回答の質 '+round(r.result.reduce((s,v)=>s+v.q,0))+' / 70　意外性 '+round(r.result.reduce((s,v)=>s+v.bonus,0))+' / 30</p><p class=small>AIによる自己練習の参考点です。同じAIでの成績を比べましょう。</p><p>未記入 '+r.a.flat().filter(v=>!v.trim()).length+'欄　時間切れ '+r.timeout.filter(Boolean).length+'問</p>'+
- (w.score<10?'<div class=note>次の練習　'+r.result.flatMap((v,i)=>v.score===w.score?[skills[i]]:[]).join('・')+'<br>第'+(w.i+1)+'問のヒント'+'<br>'+esc(w.tip)+'<br>'+drills[w.i]+'</div>':'')+'<div class=actions>'+(!pass?primary('第'+(w.i+1)+'問の改善点を見る','detail('+w.i+',true)'):'')+btn(link,'historyView()',pass)+'</div></section><section id=detail></section>'+(temp?saveButton():''),'result')
+ (w.score<10?'<div class=note>次の練習　'+r.result.flatMap((v,i)=>v.score===w.score?[skills[i]]:[]).join('・')+'<br>第'+(w.i+1)+'問のヒント'+'<br>'+esc(w.tip)+'<br>'+drills[w.i]+'</div>':'')+'<div class=actions>'+(!pass?primary('第'+(w.i+1)+'問の改善点を見る','detail('+w.i+',true)'):'')+(verdict(r)==='合格'?primary('提出レポート','reportView()')+btn(link,'historyView()'):btn(link,'historyView()',pass)+reportButton())+'</div></section><section id=detail></section>'+(temp?saveButton():''),'result')
  detail(w.i,false)
 }
 function coaching(i,v){
@@ -481,10 +510,72 @@ function graphActions(ls){
 function resetGraph(){graphState={};historyView()}
 function historyView(){
  fromGraph=false;let q=pending()
- show('<section><div class=line><h2>成績の推移</h2>'+btn('記録','files()')+'</div><label>比較する記録<select id=cohort><option>初回</option><option>再挑戦</option><option>練習</option></select></label><p class=small>練習したセットも次の診断では再挑戦になります。練習の点数は別に集計します。</p><div id=graphAction></div><details id=conditions><summary>比較条件　<span id=matches></span></summary><label>表示する点数<select id=metric><option value="-1">総合点</option>'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><label>採点したAI<select id=filter><option value="">全AI</option>'+models.map(n=>'<option>'+n+'</option>').join('')+'</select></label><button id=clear onclick="resetGraph()">比較条件を初期設定に戻す</button></details><div id=chart></div><label id=rangeLabel>レーダーの比較対象<select id=range><option value=recent>直近３回平均</option><option value=all>累積平均</option></select></label></section><div id=radar></div><section><h3>受験履歴</h3><div id=records></div></section>'+(q.length&&db.list.some(x=>x.result)?'<section><h3>採点待ち</h3>'+pendingList(q)+'</section>':''),'history')
+ show('<section><div class=line><h2>成績の推移</h2>'+reportButton()+btn('記録','files()')+'</div><label>比較する記録<select id=cohort><option>初回</option><option>再挑戦</option><option>練習</option></select></label><p class=small>練習したセットも次の診断では再挑戦になります。練習の点数は別に集計します。</p><div id=graphAction></div><details id=conditions><summary>比較条件　<span id=matches></span></summary><label>表示する点数<select id=metric><option value="-1">総合点</option>'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><label>採点したAI<select id=filter><option value="">全AI</option>'+models.map(n=>'<option>'+n+'</option>').join('')+'</select></label><button id=clear onclick="resetGraph()">比較条件を初期設定に戻す</button></details><div id=chart></div><label id=rangeLabel>レーダーの比較対象<select id=range><option value=recent>直近３回平均</option><option value=all>累積平均</option></select></label></section><div id=radar></div><section><h3>受験履歴</h3><div id=records></div></section>'+(q.length&&db.list.some(x=>x.result)?'<section><h3>採点待ち</h3>'+pendingList(q)+'</section>':''),'history')
  if(!graphState.cohort&&db.list.some(x=>x.result)){let latest=db.list.filter(x=>x.result).sort((a,b)=>b.date-a.date)[0];graphState.cohort=groups(latest);graphState.filter=latest.model;} for(let id of graphIDs){let el=$(id);if(id in graphState)el[el.type==='checkbox'?'checked':'value']=graphState[id];el.onchange=plot}
  plot()
 }
+const reportStyle=`
+.report-body{color:#172e30;font-size:15px;line-height:1.6}
+.report-body h1,.report-body h2,.report-body h3{line-height:1.35;margin:12px 0}
+.report-body p{margin:6px 0 12px}
+.report-body .report-block{border:1px solid #dce5df;background:#fff;border-radius:12px;padding:14px;margin:12px 0}
+.report-body .report-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.report-body .report-summary>div{padding:8px;background:#eff6f1;border-radius:8px;min-width:0}
+.report-body .report-summary b{font-size:22px;display:block;color:#076653;overflow-wrap:anywhere}
+.report-body .report-history{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.report-body .report-history th,.report-body .report-history td{font-size:13px;text-align:left;vertical-align:top;padding:8px 5px;border-bottom:1px solid #dce5df;overflow-wrap:anywhere}
+.report-body .report-history th{background:#eef5f0}
+.report-body .report-history td.num{font-weight:750;white-space:nowrap}
+.report-body .report-history td.report-breakdown{padding:4px 5px 10px;color:#385753}
+.report-body .report-q{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;font-size:12px}
+.report-body .report-q span{background:#f1f5f2;padding:3px;text-align:center;border-radius:4px}
+.report-body .report-pass{font-weight:bold;color:#076653}
+.report-body .radar-svg{width:100%;max-width:560px;display:block;margin:auto;height:auto}
+.report-body .radar-legend{display:flex;justify-content:center;gap:12px;font-size:14px}
+.report-body .current-num{color:#007362}.report-body .avg-num{color:#a84716}
+.report-body .skill-table{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto;font-variant-numeric:tabular-nums}
+.report-body .skill-table th,.report-body .skill-table td{padding:6px 3px;text-align:right;border-bottom:1px solid #dce5df;white-space:nowrap}
+.report-body .skill-table th:first-child{text-align:left}.report-body .growth-note{margin:6px 0;padding:8px;background:#eef6f1}
+.report-body .small,.report-body .chart-note{font-size:12px;color:#425e58}
+.report-body .up{color:#076653}.report-body .down{color:#a84716}
+.report-body .report-trend{display:block;width:100%;height:auto;max-width:640px;margin:auto}
+@media(max-width:500px){.report-body .report-block{padding:8px}.report-body .report-summary b{font-size:18px}.report-body .report-summary{gap:4px;font-size:12px}.report-body .report-history th,.report-body .report-history td{font-size:11px;padding:5px 2px}.report-body .report-q{font-size:11px}.report-body .skill-table{font-size:11px}}
+@media print{.report-body{font-size:11pt;color:#172e30}.report-body .report-block{border:0;padding:0;margin:8px 0}.report-body .report-summary{break-inside:avoid}.report-body .report-history thead{display:table-header-group}.report-body .report-history tbody{break-inside:avoid}.report-body svg{max-height:250px}.report-body .radar-card{border:0;box-shadow:none;padding:0}.report-body .report-block h2{break-after:avoid}.report-body .report-history th,.report-body .report-history td{font-size:9pt}.report-body .report-q{font-size:9pt}}
+`
+let reportFrom='home'
+function reportButton(){return db.list.length?btn('提出レポート','reportView()'):''}
+const reportDate=t=>new Date(t).toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})
+function reportTrend(rows){
+ let a=rows.slice(0,10).reverse(),xx=i=>a.length===1?192:42+i*300/(a.length-1),yy=v=>154-116*v/100
+ return '<svg class="report-trend" viewBox="0 0 360 190" role="img" aria-label="診断の得点推移">'+[0,25,50,75,100].map(v=>'<text x="32" y="'+(yy(v)+4)+'" text-anchor="end" font-size="10" fill="#526665">'+v+'</text><path d="M38 '+yy(v)+'H350" stroke="#d5e3db"/>').join('')+(!a[0].practice?'<path d="M38 '+yy(90)+'H350" stroke="#a84716" stroke-dasharray="4 3"/><text x="32" y="'+(yy(90)+4)+'" text-anchor="end" font-size="10" fill="#a84716">90</text>':'')+'<polyline fill="none" stroke="#07816a" stroke-width="2" points="'+a.map((v,i)=>xx(i)+','+yy(v.total)).join(' ')+'"/>'+a.map((v,i)=>'<circle cx="'+xx(i)+'" cy="'+yy(v.total)+'" r="3" fill="#007354"/><text x="'+xx(i)+'" y="'+(yy(v.total)-(i%2===0?11:6))+'" text-anchor="middle" font-size="11" font-weight="bold" fill="#174c43" paint-order="stroke" stroke="white" stroke-width="2">'+v.total+'</text><text x="'+xx(i)+'" y="172" text-anchor="middle" font-size="10" fill="#375653">'+set(v.s)+'</text>').join('')+'</svg>'
+}
+function reportBody(records,created=Date.now()){
+ const all=records.slice().sort((a,b)=>a.date-b.date||a.id.localeCompare(b.id)),graded=all.filter(x=>x.result),diagnosis=graded.filter(x=>!x.practice),passed=diagnosis.filter(x=>verdict(x)==='合格'),last=diagnosis.at(-1)||graded.at(-1),best=diagnosis.length?Math.max(...diagnosis.map(x=>x.total)):null
+ const subset=last?graded.filter(x=>x.model===last.model&&groups(x)===groups(last)).reverse():[]
+ let summary='<div class="report-summary"><div>診断の最高点<b>'+(best===null?'未採点':best+' / 100')+'</b></div><div>合格回数<b>'+passed.length+' 回</b></div><div>採点済み／全記録<b>'+graded.length+' / '+all.length+'</b></div></div>'
+ const conv=x=>x.result?(x.practice?'練習完了':verdict(x)==='合格'?'合格':'未合格'):(x.i===10?'採点待ち':'回答途中（'+x.i+'/10問確定）')
+ const histories=all.map((x,i)=>'<tbody><tr><td>'+(i+1)+'<br>'+esc(reportDate(x.date))+'</td><td>'+set(x.s)+'<br>'+groups(x)+'</td><td>'+esc(x.model||'—')+'</td><td class="num">'+(x.result?x.total+'点':'—')+'</td><td'+(conv(x)==='合格'?' class="report-pass"':'')+'>'+esc(conv(x))+'</td></tr>'+(x.result?'<tr><td colspan="5" class="report-breakdown">質 '+round(x.result.reduce((n,v)=>n+v.q,0))+'/70　意外性 '+round(x.result.reduce((n,v)=>n+v.bonus,0))+'/30　時間切れ '+x.timeout.filter(Boolean).length+'問<div class="report-q">'+x.result.map((v,j)=>'<span>第'+(j+1)+'問 '+v.score+'点</span>').join('')+'</div></td></tr>':'')+'</tbody>').join('')
+ return '<div class="report-body"><h1>発想回路ドリル　提出レポート</h1><p class="small">作成 '+esc(reportDate(created))+'　v2.4</p><div class="report-block">'+summary+'<p>合格：診断で90点以上かつ全問に有効回答。合格前でも提出できます。</p>'+(passed.length?'<p class="report-pass">初めての合格：'+esc(reportDate(passed[0].date))+'　セット'+set(passed[0].s)+'　'+passed[0].total+'点</p>':'<p>現時点では合格記録はありません。</p>')+'</div>'+(last?'<div class="report-block"><h2>得点と能力の変化</h2><p>比較対象：'+groups(last)+' ／ '+esc(last.model)+' ／ '+subset.length+'回の採点記録。最新の'+(last.practice?'練習':'診断')+'と同じ条件で比較します。</p>'+reportTrend(subset)+'<p class="small">左から受験順・直近'+Math.min(10,subset.length)+'回。'+(last.practice?'':'橙の破線は90点。')+'</p>'+radar(subset,false)+'</div>':'<p>採点が終わると得点と能力別グラフが表示されます。</p>')+'<div class="report-block"><h2>全受験履歴（'+all.length+'件）</h2><p class="small">初回・再挑戦・練習・採点待ち・回答途中を含む全記録。受験日時順。各問10点満点。</p><table class="report-history"><thead><tr><th>回・受験日時</th><th>セット／区分</th><th>採点AI</th><th>得点</th><th>結果</th></tr></thead>'+histories+'</table><p class="small">表示する履歴はこのブラウザに保存・読み込み済みの記録です。答案本文は含みません。外部AIによる自己診断の参考点です。</p>'+(broken?'<p class="small">読み取れなかった記録があるため、履歴に含まれていない場合があります。</p>':'')+'</div></div>'
+}
+function reportDocument(body){return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>発想回路ドリル 提出レポート</title><style>*{box-sizing:border-box}body{font-family:system-ui,"Hiragino Sans",sans-serif;max-width:850px;margin:24px auto;padding:0 14px;background:#f4f6f4}@media print{@page{margin:15mm}body{background:#fff;margin:0;padding:0}}'+reportStyle+'</style></head><body>'+body+'</bo'+'dy></html>'}
+function reportView(){
+ if(locked||!db.list.length)return
+ if(scene==='test'&&(r.end||r.open))return
+ reportFrom=scene
+ let back={result:'採点結果',history:'成績の推移',test:'次の問題の説明',home:'ホーム'}[reportFrom]||'ホーム'
+ show('<section class="report-controls"><h2>提出用ファイル</h2><p>全履歴が入ったHTMLファイルを保存し、授業の提出先にアップロードしてください。合格前でも提出できます。</p>'+primary('提出レポートを保存（HTML）','saveReport()')+'<div id="reportMsg" role="status"></div>'+btn('戻る：'+back,'reportBack()')+'</section><div id="reportPreview">'+reportBody(db.list)+'</div>','report')
+ $('nav').innerHTML=''
+}
+function reportBack(){if(reportFrom==='result')result();else if(reportFrom==='history')historyView();else if(reportFrom==='test')ready();else home()}
+function saveReport(){
+ if(locked||scene!=='report'||!db.list.length)return
+ let stamp=Date.now();if(stamp-backupTime<900)return
+ let a=document.createElement('a'),name='hasso-kairo-report-'+stamp+'.html'
+ a.href=URL.createObjectURL(new Blob([reportDocument(reportBody(db.list,stamp))],{type:'text/html;charset=utf-8'}));a.download=name;backupTime=stamp;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ $('reportMsg').textContent='「'+name+'」を提出してください。PDF指定の場合は保存したHTMLを開き、印刷からPDFとして保存できます。'
+}
+
 function files(){
  show('<section><h2>記録の持ち運び</h2>保存先にある kairo- で始まる最新のJSONファイルを選んでください。<label class=file>記録を読み込む<input type=file accept=".json,application/json" onchange="restore(this)"></label><p id=msg role=status></p><p class=small>このドリルから保存した記録を追加します。</p></section><section><h3>このブラウザの記録　'+db.list.length+'件</h3>'+(db.list.length?saveButton():'<button disabled>全記録を保存</button> 保存する記録がありません。')+'<p class=small>回答を含みます。別端末で再開するときは保存したファイルを移してください。</p></section>','files')
 }
